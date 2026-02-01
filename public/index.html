@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HomeFlix</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <div class="logo">HOMEFLIX</div>
+
+      <nav class="nav" id="nav">
+        <a href="#" class="active" data-tab="home">Home</a>
+        <a href="#" data-tab="movies">Movies</a>
+        <a href="#" data-tab="series">Series</a>
+        <a href="#" data-tab="mylist">My List</a>
+      </nav>
+    </div>
+
+    <div class="right">
+      <div class="searchWrap">
+        <input id="search" type="search" placeholder="Search titles…" />
+      </div>
+      <button id="btnRefresh" class="ghost">Refresh</button>
+      <label class="upload">
+        <input id="fileInput" type="file" multiple />
+        <span>Upload</span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-content">
+        <div class="badge" id="heroBadge">NOW AVAILABLE</div>
+        <h1 id="heroTitle">Your Home Library</h1>
+        <p id="heroDesc">Stream your videos from your own server. No cloud. No subscriptions.</p>
+
+        <div class="hero-actions">
+          <button id="heroPlay" class="btn btn-play" disabled>▶ Play</button>
+          <button id="heroInfo" class="btn btn-ghost">ℹ More Info</button>
+        </div>
+
+        <div class="hero-meta">
+          <span id="status">Loading…</span>
+          <span class="dot">•</span>
+          <span id="heroMeta">Connect to your server and refresh.</span>
+        </div>
+      </div>
+
+      <div class="fade"></div>
+    </section>
+
+    <section class="rows" id="rows"></section>
+  </main>
+
+  <!-- Player Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Playing</div>
+        <div class="modal-actions">
+          <button id="btnDownload" class="ghost">Download</button>
+          <button id="btnDelete" class="danger">Delete</button>
+          <button id="btnClose" class="ghost">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <video id="player" controls playsinline></video>
+        <div class="modal-note muted" id="modalNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
